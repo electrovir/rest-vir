@@ -147,17 +147,7 @@ export type EndpointMethodImplementationOutput<
                           responseData: DefaultErrorResponseType;
                           headers?: DefaultOutgoingResponseHeadersType | undefined;
                       }
-                  > & {
-                      [Status in Exclude<
-                          ErrorHttpStatus,
-                          keyof DefinedStatuses
-                      >]: SetNullishPropertiesAsOptional<{
-                          responseData: EndpointResponseType<Endpoint, Method, Status>;
-                          headers?:
-                              | EndpointResponseOutgoingHeadersType<Endpoint, Method, Status>
-                              | undefined;
-                      }>;
-                  } & {responseHandled: true}
+                  > & {responseHandled: true}
           >
         : never;
 
